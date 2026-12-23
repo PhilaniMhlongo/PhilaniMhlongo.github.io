@@ -1,0 +1,18 @@
+{
+ "mode": "PAPER TRADING ONLY",
+ "config": {
+  "stop_pct": 1.0,
+  "daily_loss_cap_pct": 1.0,
+  "fee_bps": 2.0,
+  "capital": 10000.0
+ },
+ "killswitch": {
+  "engaged": false,
+  "reason": "never engaged",
+  "since": null
+ },
+ "strategies": [],
+ "runs": [],
+ "status": "idle",
+ "reason": "no strategy passed the gate, so nothing trades"
+}

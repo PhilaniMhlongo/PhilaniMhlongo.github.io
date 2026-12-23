@@ -1,0 +1,1758 @@
+{
+ "dataset": "data/ethusdt_5m_2d",
+ "gate": {
+  "min_train_return_pct": 0.0,
+  "min_val_return_pct": 0.0,
+  "max_gap_pp": 2.0,
+  "max_val_drawdown_pct": 1.5,
+  "min_val_trades": 2
+ },
+ "fee_bps": 2.0,
+ "proposer": "search",
+ "buy_and_hold": {
+  "train_ret": -2.995539363142763,
+  "val_ret": -1.4211371056758404
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "proposer": "grid",
+   "results": [
+    {
+     "name": "ema_5_21",
+     "family": "ema",
+     "params": {
+      "fast": 5,
+      "slow": 21
+     },
+     "train_ret": -1.7117544800181905,
+     "val_ret": -0.46203996914843115,
+     "train_dd": 3.4841025422690075,
+     "val_dd": 1.6963715280376879,
+     "train_trades": 10,
+     "val_trades": 4,
+     "val_exposure": 33.33333333333333,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.71% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.46% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 1.70% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.3901659772043096
+    },
+    {
+     "name": "ema_5_26",
+     "family": "ema",
+     "params": {
+      "fast": 5,
+      "slow": 26
+     },
+     "train_ret": -0.9159115767660486,
+     "val_ret": -0.45416846244609177,
+     "train_dd": 2.5396636182146826,
+     "val_dd": 1.575627710616323,
+     "train_trades": 8,
+     "val_trades": 3,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.92% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.45% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 1.58% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.4657077498284634
+    },
+    {
+     "name": "ema_5_50",
+     "family": "ema",
+     "params": {
+      "fast": 5,
+      "slow": 50
+     },
+     "train_ret": 0.0011051977130582813,
+     "val_ret": -1.3999668419221956,
+     "train_dd": 1.3212009524029122,
+     "val_dd": 2.010157872576035,
+     "train_trades": 3,
+     "val_trades": 5,
+     "val_exposure": 33.33333333333333,
+     "fails": [
+      [
+       "val_return",
+       "validation return -1.40% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.01% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.9290195167851723
+    },
+    {
+     "name": "ema_9_21",
+     "family": "ema",
+     "params": {
+      "fast": 9,
+      "slow": 21
+     },
+     "train_ret": -1.4499897142633111,
+     "val_ret": 0.17745893450848982,
+     "train_dd": 2.945326338343812,
+     "val_dd": 1.0328803630977101,
+     "train_trades": 7,
+     "val_trades": 2,
+     "val_exposure": 37.719298245614034,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.45% <= 0"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.4599897142633111
+    },
+    {
+     "name": "ema_9_26",
+     "family": "ema",
+     "params": {
+      "fast": 9,
+      "slow": 26
+     },
+     "train_ret": -1.4119432743312732,
+     "val_ret": 0.21306638432661007,
+     "train_dd": 2.777442371350325,
+     "val_dd": 1.0328803630977212,
+     "train_trades": 7,
+     "val_trades": 2,
+     "val_exposure": 36.84210526315789,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.41% <= 0"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.4219432743312732
+    },
+    {
+     "name": "ema_9_50",
+     "family": "ema",
+     "params": {
+      "fast": 9,
+      "slow": 50
+     },
+     "train_ret": -0.526783220877336,
+     "val_ret": -1.4793397439328504,
+     "train_dd": 1.6761529730085267,
+     "val_dd": 1.4931908083478218,
+     "train_trades": 3,
+     "val_trades": 2,
+     "val_exposure": 39.473684210526315,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.53% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -1.48% <= 0"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.0261229648101864
+    },
+    {
+     "name": "ema_12_21",
+     "family": "ema",
+     "params": {
+      "fast": 12,
+      "slow": 21
+     },
+     "train_ret": -1.2357667978796116,
+     "val_ret": 0.21306638432661007,
+     "train_dd": 2.8221254711869648,
+     "val_dd": 1.0328803630977212,
+     "train_trades": 7,
+     "val_trades": 2,
+     "val_exposure": 36.84210526315789,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.24% <= 0"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.2457667978796116
+    },
+    {
+     "name": "ema_12_26",
+     "family": "ema",
+     "params": {
+      "fast": 12,
+      "slow": 26
+     },
+     "train_ret": -0.24442777088640177,
+     "val_ret": 0.01545195946359712,
+     "train_dd": 1.7983023171394663,
+     "val_dd": 1.0328803630977212,
+     "train_trades": 5,
+     "val_trades": 1,
+     "val_exposure": 36.84210526315789,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.24% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.7544277708864018
+    },
+    {
+     "name": "ema_12_50",
+     "family": "ema",
+     "params": {
+      "fast": 12,
+      "slow": 50
+     },
+     "train_ret": -0.8541589952957951,
+     "val_ret": -0.8478057929606431,
+     "train_dd": 1.7432313414249445,
+     "val_dd": 1.1684159056886356,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 42.10526315789473,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.85% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.85% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.221964788256438
+    },
+    {
+     "name": "zscore_20_1.5",
+     "family": "zscore",
+     "params": {
+      "window": 20,
+      "entry": 1.5
+     },
+     "train_ret": -0.5754267905829002,
+     "val_ret": -2.7699270775210727,
+     "train_dd": 2.091542775638433,
+     "val_dd": 3.1611173871483156,
+     "train_trades": 9,
+     "val_trades": 1,
+     "val_exposure": 53.50877192982456,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.58% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -2.77% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.19pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 3.16% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 5.72097154219046
+    },
+    {
+     "name": "zscore_20_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 20,
+      "entry": 2.0
+     },
+     "train_ret": 0.913440913229624,
+     "val_ret": -2.7699270775210727,
+     "train_dd": 1.8099240857002652,
+     "val_dd": 3.1611173871483156,
+     "train_trades": 8,
+     "val_trades": 1,
+     "val_exposure": 53.50877192982456,
+     "fails": [
+      [
+       "val_return",
+       "validation return -2.77% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 3.68pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 3.16% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 6.624412455420085
+    },
+    {
+     "name": "zscore_20_2.5",
+     "family": "zscore",
+     "params": {
+      "window": 20,
+      "entry": 2.5
+     },
+     "train_ret": 0.3795975327382184,
+     "val_ret": -2.834963736388618,
+     "train_dd": 1.8099240857002985,
+     "val_dd": 3.1611173871483156,
+     "train_trades": 6,
+     "val_trades": 0,
+     "val_exposure": 37.719298245614034,
+     "fails": [
+      [
+       "val_return",
+       "validation return -2.83% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 3.21pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 3.16% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 0 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 6.72064239266377
+    },
+    {
+     "name": "zscore_50_1.5",
+     "family": "zscore",
+     "params": {
+      "window": 50,
+      "entry": 1.5
+     },
+     "train_ret": -0.23003841537423408,
+     "val_ret": -0.23985933335127774,
+     "train_dd": 1.7774552751259276,
+     "val_dd": 2.182029012912645,
+     "train_trades": 3,
+     "val_trades": 2,
+     "val_exposure": 44.73684210526316,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.23% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.24% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.18% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.171926761638157
+    },
+    {
+     "name": "zscore_50_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 50,
+      "entry": 2.0
+     },
+     "train_ret": 0.047583042000898246,
+     "val_ret": -0.15293670053976305,
+     "train_dd": 1.1648910471320884,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 33.33333333333333,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.15% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.6629367005397631
+    },
+    {
+     "name": "zscore_50_2.5",
+     "family": "zscore",
+     "params": {
+      "window": 50,
+      "entry": 2.5
+     },
+     "train_ret": 0.8347137264787863,
+     "val_ret": -0.15293670053976305,
+     "train_dd": 1.129238814332545,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 33.33333333333333,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.15% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.6629367005397631
+    },
+    {
+     "name": "zscore_100_1.5",
+     "family": "zscore",
+     "params": {
+      "window": 100,
+      "entry": 1.5
+     },
+     "train_ret": -1.479332712097381,
+     "val_ret": 0.6104335766023317,
+     "train_dd": 2.46709553240797,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 1,
+     "val_trades": 1,
+     "val_exposure": 54.385964912280706,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.48% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.09pp > 2pp"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.0790990007970933
+    },
+    {
+     "name": "zscore_100_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 100,
+      "entry": 2.0
+     },
+     "train_ret": -1.2893376310799232,
+     "val_ret": 0.8451791287156007,
+     "train_dd": 2.3018329286839,
+     "val_dd": 1.2232040582556114,
+     "train_trades": 1,
+     "val_trades": 1,
+     "val_exposure": 52.63157894736842,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.29% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.13pp > 2pp"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.933854390875447
+    },
+    {
+     "name": "zscore_100_2.5",
+     "family": "zscore",
+     "params": {
+      "window": 100,
+      "entry": 2.5
+     },
+     "train_ret": -0.7315866515632874,
+     "val_ret": 0.0,
+     "train_dd": 2.301832928683889,
+     "val_dd": 0.0,
+     "train_trades": 1,
+     "val_trades": 0,
+     "val_exposure": 0.0,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.73% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return +0.00% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 0 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.7515866515632874
+    }
+   ],
+   "passed": 0,
+   "blocked": 18,
+   "top_reason": "train_return",
+   "median_distance": 1.8403030841742298
+  },
+  {
+   "round": 2,
+   "proposer": "search",
+   "results": [
+    {
+     "name": "zscore_60_2.1",
+     "family": "zscore",
+     "params": {
+      "window": 60,
+      "entry": 2.1
+     },
+     "train_ret": 1.4158108635182742,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.129238814332545,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_54_2.8",
+     "family": "zscore",
+     "params": {
+      "window": 54,
+      "entry": 2.8
+     },
+     "train_ret": 2.001571869130281,
+     "val_ret": 0.0,
+     "train_dd": 1.129238814332545,
+     "val_dd": 0.0,
+     "train_trades": 3,
+     "val_trades": 0,
+     "val_exposure": 0.0,
+     "fails": [
+      [
+       "val_return",
+       "validation return +0.00% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.00pp > 2pp"
+      ],
+      [
+       "val_trades",
+       "validation trades 0 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.0115718691302809
+    },
+    {
+     "name": "ema_13_32",
+     "family": "ema",
+     "params": {
+      "fast": 13,
+      "slow": 32
+     },
+     "train_ret": -0.27428778977556245,
+     "val_ret": -0.5608364509493757,
+     "train_dd": 1.5662319526561164,
+     "val_dd": 1.0328803630977101,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 41.228070175438596,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.27% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.56% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.3551242407249382
+    },
+    {
+     "name": "zscore_58_1.3",
+     "family": "zscore",
+     "params": {
+      "window": 58,
+      "entry": 1.3
+     },
+     "train_ret": 0.11080995057977105,
+     "val_ret": -0.06918436216913904,
+     "train_dd": 1.7420240091740924,
+     "val_dd": 2.182029012912645,
+     "train_trades": 4,
+     "val_trades": 2,
+     "val_exposure": 44.73684210526316,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.07% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.18% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.7612133750817842
+    },
+    {
+     "name": "ema_9_16",
+     "family": "ema",
+     "params": {
+      "fast": 9,
+      "slow": 16
+     },
+     "train_ret": -1.2715708262172831,
+     "val_ret": -0.45416846244609177,
+     "train_dd": 2.790298816060488,
+     "val_dd": 1.575627710616323,
+     "train_trades": 9,
+     "val_trades": 3,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.27% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.45% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 1.58% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.821366999279698
+    },
+    {
+     "name": "zscore_45_2.3",
+     "family": "zscore",
+     "params": {
+      "window": 45,
+      "entry": 2.3
+     },
+     "train_ret": 1.7501189040375342,
+     "val_ret": -0.4155578475779742,
+     "train_dd": 1.0270756049272745,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 4,
+     "val_trades": 1,
+     "val_exposure": 32.45614035087719,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.42% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.17pp > 2pp"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.0912345991934826
+    },
+    {
+     "name": "zscore_59_2.2",
+     "family": "zscore",
+     "params": {
+      "window": 59,
+      "entry": 2.2
+     },
+     "train_ret": 1.6394067214509533,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.129238814332545,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "ema_12_33",
+     "family": "ema",
+     "params": {
+      "fast": 12,
+      "slow": 33
+     },
+     "train_ret": -0.43631676570899947,
+     "val_ret": -0.3989606329988682,
+     "train_dd": 1.8294364693076548,
+     "val_dd": 1.0328803630977101,
+     "train_trades": 4,
+     "val_trades": 1,
+     "val_exposure": 40.35087719298245,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.44% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.40% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.3552773987078677
+    },
+    {
+     "name": "zscore_42_1.7",
+     "family": "zscore",
+     "params": {
+      "window": 42,
+      "entry": 1.7
+     },
+     "train_ret": 0.42866613802432507,
+     "val_ret": -1.3030650980333958,
+     "train_dd": 1.2733744755035747,
+     "val_dd": 2.182029012912645,
+     "train_trades": 4,
+     "val_trades": 1,
+     "val_exposure": 32.45614035087719,
+     "fails": [
+      [
+       "val_return",
+       "validation return -1.30% <= 0"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.18% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.4950941109460407
+    },
+    {
+     "name": "ema_20_100",
+     "family": "ema",
+     "params": {
+      "fast": 20,
+      "slow": 100
+     },
+     "train_ret": -0.12810313454162392,
+     "val_ret": -2.291890318712908,
+     "train_dd": 1.1744167592445454,
+     "val_dd": 2.4624143507551155,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 20.175438596491226,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.13% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -2.29% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.16pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.46% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 4.066194988180932
+    },
+    {
+     "name": "ema_15_40",
+     "family": "ema",
+     "params": {
+      "fast": 15,
+      "slow": 40
+     },
+     "train_ret": -0.5946457108472525,
+     "val_ret": -1.0433131234550808,
+     "train_dd": 1.743231341424878,
+     "val_dd": 1.2711631542825952,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 42.10526315789473,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.59% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -1.04% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.1579588343023333
+    },
+    {
+     "name": "zscore_38_3.0",
+     "family": "zscore",
+     "params": {
+      "window": 38,
+      "entry": 3.0
+     },
+     "train_ret": 1.1935074679313429,
+     "val_ret": -0.5298592794495183,
+     "train_dd": 0.6576665510524937,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 31.57894736842105,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.53% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.0398592794495183
+    },
+    {
+     "name": "ema_21_66",
+     "family": "ema",
+     "params": {
+      "fast": 21,
+      "slow": 66
+     },
+     "train_ret": -0.1574456909891775,
+     "val_ret": -2.560922198842197,
+     "train_dd": 1.543201885678347,
+     "val_dd": 2.560922198842197,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 29.82456140350877,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.16% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -2.56% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.40pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.56% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 4.70276659652659
+    },
+    {
+     "name": "zscore_71_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 71,
+      "entry": 2.0
+     },
+     "train_ret": 0.6881637493598713,
+     "val_ret": 0.4342188691337512,
+     "train_dd": 1.776900296150008,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 38.59649122807017,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_99_2.6",
+     "family": "zscore",
+     "params": {
+      "window": 99,
+      "entry": 2.6
+     },
+     "train_ret": -0.7315866515632874,
+     "val_ret": 0.0,
+     "train_dd": 2.301832928683889,
+     "val_dd": 0.0,
+     "train_trades": 1,
+     "val_trades": 0,
+     "val_exposure": 0.0,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.73% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return +0.00% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 0 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.7515866515632874
+    },
+    {
+     "name": "zscore_79_1.7",
+     "family": "zscore",
+     "params": {
+      "window": 79,
+      "entry": 1.7
+     },
+     "train_ret": 0.09873507603277432,
+     "val_ret": 0.584579681298103,
+     "train_dd": 1.7769002961500524,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 41.228070175438596,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_61_1.4",
+     "family": "zscore",
+     "params": {
+      "window": 61,
+      "entry": 1.4
+     },
+     "train_ret": 0.14476349017078505,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.7420240091740924,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 4,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_27_2.8",
+     "family": "zscore",
+     "params": {
+      "window": 27,
+      "entry": 2.8
+     },
+     "train_ret": 0.16920090445995406,
+     "val_ret": -1.0149599992376857,
+     "train_dd": 1.2733744755035858,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 30.701754385964914,
+     "fails": [
+      [
+       "val_return",
+       "validation return -1.01% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.5249599992376857
+    }
+   ],
+   "passed": 0,
+   "blocked": 18,
+   "top_reason": "val_trades",
+   "median_distance": 1.2231794199592105
+  },
+  {
+   "round": 3,
+   "proposer": "search",
+   "results": [
+    {
+     "name": "zscore_63_1.8",
+     "family": "zscore",
+     "params": {
+      "window": 63,
+      "entry": 1.8
+     },
+     "train_ret": 0.11328984462002367,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.1292388143326004,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_49_2.2",
+     "family": "zscore",
+     "params": {
+      "window": 49,
+      "entry": 2.2
+     },
+     "train_ret": 0.26816230842785505,
+     "val_ret": -0.15293670053976305,
+     "train_dd": 1.1292388143326004,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 33.33333333333333,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.15% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.6629367005397631
+    },
+    {
+     "name": "zscore_60_1.7",
+     "family": "zscore",
+     "params": {
+      "window": 60,
+      "entry": 1.7
+     },
+     "train_ret": 0.17031859355671752,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.1292388143326004,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_79_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 79,
+      "entry": 2.0
+     },
+     "train_ret": 0.6643291688813946,
+     "val_ret": 0.584579681298103,
+     "train_dd": 1.776900296150008,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 41.228070175438596,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_60_1.6",
+     "family": "zscore",
+     "params": {
+      "window": 60,
+      "entry": 1.6
+     },
+     "train_ret": -0.02248598641465538,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.2964849348642615,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.02% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5324859864146554
+    },
+    {
+     "name": "zscore_70_2.3",
+     "family": "zscore",
+     "params": {
+      "window": 70,
+      "entry": 2.3
+     },
+     "train_ret": 0.6881637493598713,
+     "val_ret": 0.38183071285926573,
+     "train_dd": 1.776900296150008,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 36.84210526315789,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_62_2.2",
+     "family": "zscore",
+     "params": {
+      "window": 62,
+      "entry": 2.2
+     },
+     "train_ret": 1.6394067214509533,
+     "val_ret": 0.26752928098769946,
+     "train_dd": 1.129238814332545,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 3,
+     "val_trades": 1,
+     "val_exposure": 35.96491228070175,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_71_1.8",
+     "family": "zscore",
+     "params": {
+      "window": 71,
+      "entry": 1.8
+     },
+     "train_ret": 0.12243573918386819,
+     "val_ret": 0.4342188691337512,
+     "train_dd": 1.7769002961500524,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 38.59649122807017,
+     "fails": [
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 0.5
+    },
+    {
+     "name": "zscore_79_1.6",
+     "family": "zscore",
+     "params": {
+      "window": 79,
+      "entry": 1.6
+     },
+     "train_ret": -0.5719341195858263,
+     "val_ret": 0.584579681298103,
+     "train_dd": 1.7769002961500524,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 41.228070175438596,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.57% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.0819341195858263
+    },
+    {
+     "name": "ema_6_31",
+     "family": "ema",
+     "params": {
+      "fast": 6,
+      "slow": 31
+     },
+     "train_ret": -1.6916634919013407,
+     "val_ret": -0.0860312303835098,
+     "train_dd": 3.0532883092440066,
+     "val_dd": 1.0328803630977212,
+     "train_trades": 8,
+     "val_trades": 2,
+     "val_exposure": 36.84210526315789,
+     "fails": [
+      [
+       "train_return",
+       "train return -1.69% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -0.09% <= 0"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.7976947222848505
+    },
+    {
+     "name": "zscore_86_2.8",
+     "family": "zscore",
+     "params": {
+      "window": 86,
+      "entry": 2.8
+     },
+     "train_ret": 0.6881637493598713,
+     "val_ret": 0.0,
+     "train_dd": 1.776900296150008,
+     "val_dd": 0.0,
+     "train_trades": 2,
+     "val_trades": 0,
+     "val_exposure": 0.0,
+     "fails": [
+      [
+       "val_return",
+       "validation return +0.00% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 0 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.01
+    },
+    {
+     "name": "ema_30_51",
+     "family": "ema",
+     "params": {
+      "fast": 30,
+      "slow": 51
+     },
+     "train_ret": -0.10139356351173134,
+     "val_ret": -2.5324954927937515,
+     "train_dd": 1.5229291231540487,
+     "val_dd": 2.5324954927937515,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 32.45614035087719,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.10% <= 0"
+      ],
+      [
+       "val_return",
+       "validation return -2.53% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.43pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 2.53% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 4.617486478381254
+    },
+    {
+     "name": "ema_3_78",
+     "family": "ema",
+     "params": {
+      "fast": 3,
+      "slow": 78
+     },
+     "train_ret": 0.433246849112523,
+     "val_ret": -1.646096789109197,
+     "train_dd": 1.1744167592445787,
+     "val_dd": 1.7971215553256759,
+     "train_trades": 2,
+     "val_trades": 4,
+     "val_exposure": 28.947368421052634,
+     "fails": [
+      [
+       "val_return",
+       "validation return -1.65% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 2.08pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 1.80% > 1.5%"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 2.032561982656593
+    },
+    {
+     "name": "zscore_83_1.3",
+     "family": "zscore",
+     "params": {
+      "window": 83,
+      "entry": 1.3
+     },
+     "train_ret": -0.8243599416838054,
+     "val_ret": 0.584579681298103,
+     "train_dd": 2.385671388515054,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 41.228070175438596,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.82% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.3343599416838055
+    },
+    {
+     "name": "zscore_39_3.0",
+     "family": "zscore",
+     "params": {
+      "window": 39,
+      "entry": 3.0
+     },
+     "train_ret": 1.3647122117416144,
+     "val_ret": -0.5298592794495183,
+     "train_dd": 0.6576665510524937,
+     "val_dd": 1.4570239164150012,
+     "train_trades": 2,
+     "val_trades": 1,
+     "val_exposure": 31.57894736842105,
+     "fails": [
+      [
+       "val_return",
+       "validation return -0.53% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.0398592794495183
+    },
+    {
+     "name": "zscore_30_2.0",
+     "family": "zscore",
+     "params": {
+      "window": 30,
+      "entry": 2.0
+     },
+     "train_ret": 2.1283154526406056,
+     "val_ret": -2.189536825170346,
+     "train_dd": 1.273374475503597,
+     "val_dd": 3.0606061011685615,
+     "train_trades": 7,
+     "val_trades": 1,
+     "val_exposure": 37.719298245614034,
+     "fails": [
+      [
+       "val_return",
+       "validation return -2.19% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 4.32pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 3.06% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 6.577995204149859
+    },
+    {
+     "name": "zscore_104_2.4",
+     "family": "zscore",
+     "params": {
+      "window": 104,
+      "entry": 2.4
+     },
+     "train_ret": -0.7315866515632874,
+     "val_ret": 1.20905918103138,
+     "train_dd": 2.301832928683889,
+     "val_dd": 1.2232040582556336,
+     "train_trades": 1,
+     "val_trades": 1,
+     "val_exposure": 50.0,
+     "fails": [
+      [
+       "train_return",
+       "train return -0.73% <= 0"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 1.2415866515632874
+    },
+    {
+     "name": "zscore_14_2.5",
+     "family": "zscore",
+     "params": {
+      "window": 14,
+      "entry": 2.5
+     },
+     "train_ret": 0.8038175911112111,
+     "val_ret": -2.694356371472806,
+     "train_dd": 1.4558297732067182,
+     "val_dd": 3.1036303718607883,
+     "train_trades": 7,
+     "val_trades": 1,
+     "val_exposure": 45.614035087719294,
+     "fails": [
+      [
+       "val_return",
+       "validation return -2.69% <= 0"
+      ],
+      [
+       "gap",
+       "train/validation gap 3.50pp > 2pp"
+      ],
+      [
+       "val_drawdown",
+       "validation drawdown 3.10% > 1.5%"
+      ],
+      [
+       "val_trades",
+       "validation trades 1 < 2"
+      ]
+     ],
+     "verdict": "BLOCK",
+     "distance": 6.306160705917611
+    }
+   ],
+   "passed": 0,
+   "blocked": 18,
+   "top_reason": "val_trades",
+   "median_distance": 1.0249296397247591
+  }
+ ],
+ "ceiling": {
+  "searched": 3048,
+  "passed": 1,
+  "fail_counts": {
+   "val_return": 2508,
+   "val_trades": 2328,
+   "val_drawdown": 1947,
+   "train_return": 1901,
+   "gap": 1354
+  },
+  "passers": [
+   {
+    "name": "zscore_54_1.5",
+    "family": "zscore",
+    "params": {
+     "window": 54,
+     "entry": 1.5
+    },
+    "train_ret": 0.11080995057977105,
+    "val_ret": 0.5964836950975494,
+    "train_dd": 1.7420240091740924,
+    "val_dd": 1.4570239164150012,
+    "train_trades": 4,
+    "val_trades": 2,
+    "val_exposure": 44.73684210526316,
+    "fails": [],
+    "verdict": "PASS",
+    "distance": 0.0
+   }
+  ],
+  "closest": [
+   {
+    "name": "zscore_54_1.5",
+    "family": "zscore",
+    "params": {
+     "window": 54,
+     "entry": 1.5
+    },
+    "train_ret": 0.11080995057977105,
+    "val_ret": 0.5964836950975494,
+    "train_dd": 1.7420240091740924,
+    "val_dd": 1.4570239164150012,
+    "train_trades": 4,
+    "val_trades": 2,
+    "val_exposure": 44.73684210526316,
+    "fails": [],
+    "verdict": "PASS",
+    "distance": 0.0
+   },
+   {
+    "name": "ema_11_28",
+    "family": "ema",
+    "params": {
+     "fast": 11,
+     "slow": 28
+    },
+    "train_ret": -0.13439884140773461,
+    "val_ret": 0.1492304030485503,
+    "train_dd": 1.6992077687417173,
+    "val_dd": 1.0328803630977212,
+    "train_trades": 4,
+    "val_trades": 2,
+    "val_exposure": 37.719298245614034,
+    "fails": [
+     [
+      "train_return",
+      "train return -0.13% <= 0"
+     ]
+    ],
+    "verdict": "BLOCK",
+    "distance": 0.14439884140773462
+   },
+   {
+    "name": "ema_7_42",
+    "family": "ema",
+    "params": {
+     "fast": 7,
+     "slow": 42
+    },
+    "train_ret": 0.028455179403596986,
+    "val_ret": -0.14303952258434283,
+    "train_dd": 1.310567727385925,
+    "val_dd": 1.0328803630977212,
+    "train_trades": 3,
+    "val_trades": 3,
+    "val_exposure": 38.59649122807017,
+    "fails": [
+     [
+      "val_return",
+      "validation return -0.14% <= 0"
+     ]
+    ],
+    "verdict": "BLOCK",
+    "distance": 0.15303952258434284
+   },
+   {
+    "name": "ema_8_40",
+    "family": "ema",
+    "params": {
+     "fast": 8,
+     "slow": 40
+    },
+    "train_ret": 0.028455179403596986,
+    "val_ret": -0.15788331202016836,
+    "train_dd": 1.310567727385925,
+    "val_dd": 1.0328803630977101,
+    "train_trades": 3,
+    "val_trades": 3,
+    "val_exposure": 41.228070175438596,
+    "fails": [
+     [
+      "val_return",
+      "validation return -0.16% <= 0"
+     ]
+    ],
+    "verdict": "BLOCK",
+    "distance": 0.16788331202016837
+   },
+   {
+    "name": "ema_10_30",
+    "family": "ema",
+    "params": {
+     "fast": 10,
+     "slow": 30
+    },
+    "train_ret": -0.13439884140773461,
+    "val_ret": -0.021345719540932784,
+    "train_dd": 1.6992077687417173,
+    "val_dd": 1.0328803630977212,
+    "train_trades": 4,
+    "val_trades": 3,
+    "val_exposure": 38.59649122807017,
+    "fails": [
+     [
+      "train_return",
+      "train return -0.13% <= 0"
+     ],
+     [
+      "val_return",
+      "validation return -0.02% <= 0"
+     ]
+    ],
+    "verdict": "BLOCK",
+    "distance": 0.17574456094866742
+   }
+  ],
+  "null": {
+   "seeds": 10,
+   "per_bar_vol": 0.0018267924379305953,
+   "passes": [
+    3,
+    30,
+    15,
+    25,
+    72,
+    1,
+    3,
+    114,
+    125,
+    79
+   ],
+   "mean": 46.7
+  }
+ }
+}

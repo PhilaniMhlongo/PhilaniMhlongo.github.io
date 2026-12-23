@@ -1,0 +1,6 @@
+repos/
+__pycache__/
+.pytest_cache/
+state/
+# Bars are re-fetchable byte-for-byte from the archive (sha256-checked); meta, results and lessons are kept.
+data/*/bars/

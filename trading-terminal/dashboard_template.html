@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading terminal</title>
+<style>
+:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--surface-2:#222;--ink:#efefef;--ink-2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+  --up:#338ced;--down:#eb6263;--s1:#338ced;--good:#0aac23;--critical:#dc3c3d;--warning:#fbb315;--locked:#242424}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 20px;background:#111;border-bottom:1px solid var(--ring)}
+.paper{font-weight:700;letter-spacing:.08em;background:var(--warning);color:#0b0b0b;padding:3px 10px;border-radius:4px}
+.ks{display:inline-flex;gap:7px;align-items:center;padding:3px 10px;border-radius:4px;border:1px solid var(--ring);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.gen{color:var(--ink-2);font-size:12px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button{background:transparent;color:var(--ink-2);border:1px solid var(--ring);border-radius:4px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--surface-2);border-color:var(--axis)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 32px;display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:16px;min-width:0}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:600}
+.sub{color:var(--ink-2);font-size:12.5px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile .label{color:var(--ink-2);font-size:12px}
+.tile .value{font-size:24px;font-weight:600;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .note{color:var(--ink-2);font-size:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--ink-2);font-weight:500;text-align:left;border-bottom:1px solid var(--axis);padding:6px 8px;position:sticky;top:0;background:var(--surface)}
+td{border-bottom:1px solid var(--grid);padding:6px 8px;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{max-height:440px;overflow:auto}
+.chip{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap;color:#fff}
+.pass{background:var(--good)}.block{background:var(--critical)}.idle{background:var(--surface-2);color:var(--ink);border:1px solid var(--axis)}
+.why{color:var(--ink-2);font-size:12px}
+.chart{position:relative;outline:none}
+.chart svg{display:block;width:100%;height:auto}
+.chart:focus-visible{outline:2px solid var(--axis);outline-offset:4px}
+.tip{position:absolute;pointer-events:none;background:#0f0f0f;border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:12px;width:190px;display:none;z-index:2}
+.tip b{font-size:14px;font-variant-numeric:tabular-nums}
+.k{color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink-2);font-size:12px;margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.feed{list-style:none;margin:0;padding:0;font-size:13px}
+.feed li{padding:7px 0;border-bottom:1px solid var(--grid)}
+footer{color:var(--ink-2);font-size:12px;max-width:1240px;margin:0 auto;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<header>
+  <span class="paper">PAPER TRADING ONLY</span>
+  <span class="ks" id="ks"></span>
+  <span class="gen" id="gen"></span>
+  <nav class="tabs" id="tabs" aria-label="Dataset"></nav>
+</header>
+<main>
+  <section class="tiles" id="tiles"></section>
+  <section class="card">
+    <h2 id="chart-title"></h2>
+    <p class="sub" id="chart-sub"></p>
+    <div class="legend"><span><i style="background:var(--up)"></i>close at or above open</span><span><i style="background:var(--down)"></i>close below open</span><span><i style="background:var(--locked);outline:1px solid var(--axis)"></i>test window: locked, not loaded</span></div>
+    <div class="chart" id="chart" tabindex="0" aria-label="Price chart. Left and right arrow keys step through candles."><div class="tip" id="tip"></div></div>
+    <table id="windows" style="margin-top:14px"></table>
+  </section>
+  <section class="row">
+    <div class="card"><h2>Rounds side by side</h2><p class="sub">Each round reads memory, proposes, backtests with fees, runs the gate and stores every block.</p><table id="rounds"></table><p class="sub" id="rounds-note" style="margin:10px 0 0"></p></div>
+    <div class="card"><h2>Why ideas were blocked</h2><p class="sub">Failed checks across all rounds. One candidate can fail several.</p><div id="why"></div><p class="sub" id="gate-rules" style="margin:8px 0 0"></p></div>
+  </section>
+  <section class="card"><h2>Luck check</h2><p class="sub" id="luck-sub"></p><div id="luck"></div><p class="sub" id="luck-note" style="margin:6px 0 0"></p></section>
+  <section class="card"><h2>Candidates and gate verdicts</h2><p class="sub">Every candidate the loop tested, closest to passing first. A BLOCK lists every check it failed, with the numbers behind it.</p><div class="scroll"><table id="cands"></table></div></section>
+  <section class="row">
+    <div class="card"><h2>Memory feed</h2><p class="sub" id="mem-sub"></p><div class="scroll"><ul class="feed" id="mem"></ul></div></div>
+    <div class="card"><h2>Paper execution</h2><p class="sub">Limit orders only, a stop on every trade, a daily loss cap, and a kill switch that strategy code can't import. No keys, no broker.</p><div id="paper"></div></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+function el(tag, attrs, text) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function sv(tag, attrs, text) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+const pct = (v, d = 2) => (v > 0.0049 ? "+" : v < -0.0049 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "%";
+const price = v => v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const tick = v => Number.isInteger(v) ? v.toLocaleString("en-US") : price(v);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const when = ts => new Date(ts * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+const CHECK = {train_return: "train return \u2264 0", val_return: "validation return \u2264 0",
+  gap: "train/validation gap too wide", val_drawdown: "validation drawdown too deep", val_trades: "too few validation trades"};
+const allResults = ds => ds.rounds ? ds.rounds.rounds.flatMap(r => r.results.map(x => ({...x, round: r.round}))) : [];
+const candleSize = ds => { const m = ds.bucket * ds.meta.step_seconds / 60; return m < 60 ? m + "m" : m / 60 + "h"; };
+
+function niceTicks(lo, hi, n) {
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function header() {
+  const k = DATA.killswitch, n = $("ks");
+  const dot = el("span", {class: "dot"});
+  dot.style.background = k.engaged ? "var(--critical)" : "var(--good)";
+  n.replaceChildren(dot, document.createTextNode(k.engaged ? "\u26D4 Kill switch ENGAGED: " + k.reason : "\u2713 Kill switch not engaged"));
+  $("gen").textContent = "built " + DATA.generated;
+  const tabs = $("tabs");
+  DATA.datasets.forEach((ds, i) => {
+    const b = el("button", {role: "tab", "aria-selected": "false"}, ds.meta.days.length + " days \u00b7 " + ds.meta.interval);
+    b.onclick = () => select(i);
+    tabs.append(b);
+  });
+}
+
+function select(i) {
+  [...$("tabs").children].forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+  const ds = DATA.datasets[i];
+  tiles(ds); chart(ds); windows(ds); rounds(ds); why(ds); luck(ds); candidates(ds); feed(ds); paperPanel(ds); footer(ds);
+}
+
+function tiles(ds) {
+  const w = ds.meta.windows, res = allResults(ds), r = ds.rounds, passed = res.filter(x => x.verdict === "PASS").length;
+  const items = [
+    [`Bars, real ${ds.meta.symbol} ${ds.meta.interval}`, (w.train.bars + w.val.bars + w.test.bars).toLocaleString("en-US"), `${w.train.bars.toLocaleString("en-US")} train \u00b7 ${w.val.bars.toLocaleString("en-US")} val \u00b7 ${w.test.bars.toLocaleString("en-US")} test (locked) \u00b7 ${ds.meta.gaps.length} gaps`],
+    ["Candidates tested", r ? String(res.length) : "\u2013", r ? `${r.rounds.length} rounds` : "loop not run"],
+    ["Passed the gate", r ? String(passed) : "\u2013", r ? `${res.length - passed} blocked` : ""],
+    ["Search-space ceiling", r ? `${r.ceiling.passed} / ${r.ceiling.searched}` : "\u2013", "every parameter set on a fine grid"],
+    ["Pure-noise passes", r && r.ceiling.null ? r.ceiling.null.mean.toFixed(1) : "\u2013", "same search on random walks, mean"],
+    ["Buy & hold, validation", r ? pct(r.buy_and_hold.val_ret) : "\u2013", r ? "train " + pct(r.buy_and_hold.train_ret) + ", fees in" : ""],
+  ];
+  $("tiles").replaceChildren(...items.map(([l, v, n]) => {
+    const t = el("div", {class: "card tile"});
+    t.append(el("div", {class: "label"}, l), el("div", {class: "value"}, v), el("div", {class: "note"}, n));
+    return t;
+  }));
+}
+
+function chart(ds) {
+  const box = $("chart"), tip = $("tip");
+  box.querySelectorAll("svg").forEach(s => s.remove());
+  tip.style.display = "none";
+  const c = ds.train.concat(ds.val), nTrain = ds.train.length, wt = ds.meta.windows.test;
+  const nTest = Math.ceil(wt.bars / ds.bucket), total = c.length + nTest;
+  const W = 1180, H = 350, m = {l: 8, r: 70, t: 30, b: 30}, pw = W - m.l - m.r, ph = H - m.t - m.b, step = pw / total;
+  const lo = Math.min(...c.map(d => d[3])), hi = Math.max(...c.map(d => d[2])), pad = (hi - lo) * 0.06;
+  const y0 = lo - pad, y1 = hi + pad, y = v => m.t + (y1 - v) / (y1 - y0) * ph, x = i => m.l + (i + 0.5) * step;
+  $("chart-title").textContent = `${ds.meta.symbol} \u00b7 ${candleSize(ds)} candles \u00b7 train and validation`;
+  $("chart-sub").textContent = `${ds.meta.first} \u2192 ${ds.meta.last}. ` + (ds.bucket > 1 ? `${ds.bucket} five-minute bars per candle. ` : "") + "The test window is never loaded until you say \u201cunlock test\u201d.";
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${ds.meta.symbol} price, train and validation windows; test window locked`});
+  for (const v of niceTicks(y0, y1, 5)) {
+    s.append(sv("line", {x1: m.l, x2: m.l + pw, y1: y(v), y2: y(v), stroke: "var(--grid)"}));
+    s.append(sv("text", {x: m.l + pw + 8, y: y(v) + 4, fill: "var(--ink-2)", "font-size": 11, style: "font-variant-numeric:tabular-nums"}, tick(v)));
+  }
+  const lx = m.l + c.length * step;
+  s.append(sv("rect", {x: lx, y: m.t, width: nTest * step, height: ph, fill: "var(--locked)"}));
+  const cx = lx + nTest * step / 2, cy = m.t + ph / 2;
+  [["\uD83D\uDD12 TEST WINDOW LOCKED", 13, "var(--ink)", -12], [`${wt.bars} bars \u00b7 ${wt.first.slice(5, 16)} \u2192 ${wt.last.slice(5, 16)}`, 11, "var(--ink-2)", 8],
+   ["not loaded until \u201cunlock test\u201d", 11, "var(--ink-2)", 24]].forEach(([txt, fs, fill, dy]) =>
+    s.append(sv("text", {x: cx, y: cy + dy, "text-anchor": "middle", "font-size": fs, fill, "font-weight": fs > 12 ? 600 : 400}, txt)));
+  const bounds = [[0, `TRAIN \u00b7 ${ds.meta.windows.train.bars} bars`], [nTrain, `VALIDATION \u00b7 ${ds.meta.windows.val.bars} bars`], [c.length, "TEST"]];
+  bounds.forEach(([i, label]) => {
+    const bx = m.l + i * step;
+    if (i > 0) s.append(sv("line", {x1: bx, x2: bx, y1: m.t - 18, y2: m.t + ph, stroke: "var(--axis)"}));
+    s.append(sv("text", {x: bx + 6, y: m.t - 8, fill: "var(--ink-2)", "font-size": 11, "letter-spacing": ".04em"}, label));
+  });
+  const bw = Math.max(1, Math.min(7, step * 0.6));
+  c.forEach(([ts, o, h, l, cl], i) => {
+    const col = cl >= o ? "var(--up)" : "var(--down)", top = y(Math.max(o, cl)), bot = y(Math.min(o, cl));
+    s.append(sv("line", {x1: x(i), x2: x(i), y1: y(h), y2: y(l), stroke: col}));
+    s.append(sv("rect", {x: x(i) - bw / 2, y: top, width: bw, height: Math.max(1, bot - top), fill: col}));
+  });
+  s.append(sv("line", {x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, stroke: "var(--axis)"}));
+  const spanH = (c[c.length - 1][0] - c[0][0]) / 3600, every = spanH <= 72 ? 6 * 3600 : 86400 * Math.ceil(spanH / 24 / 8);
+  c.forEach(([ts], i) => {
+    if (ts % every !== 0 || i === 0) return;
+    const d = new Date(ts * 1000).toISOString(), label = every < 86400 ? d.slice(5, 10) + " " + d.slice(11, 16) : d.slice(5, 10);
+    s.append(sv("line", {x1: x(i), x2: x(i), y1: m.t + ph, y2: m.t + ph + 4, stroke: "var(--axis)"}));
+    s.append(sv("text", {x: x(i), y: m.t + ph + 18, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": 11}, label));
+  });
+  const cross = sv("line", {y1: m.t, y2: m.t + ph, stroke: "var(--ink-2)", visibility: "hidden"});
+  const hit = sv("rect", {x: m.l, y: m.t, width: c.length * step, height: ph, fill: "transparent"});
+  s.append(cross, hit);
+  box.prepend(s);
+  let cur = -1;
+  const show = i => {
+    cur = Math.max(0, Math.min(c.length - 1, i));
+    const [ts, o, h, l, cl] = c[cur];
+    cross.setAttribute("x1", x(cur)); cross.setAttribute("x2", x(cur)); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("b", {}, price(cl)), el("div", {class: "k"}, "close \u00b7 " + (cur < nTrain ? "train" : "validation")),
+      el("div", {}, `O ${price(o)}  H ${price(h)}`), el("div", {}, `L ${price(l)}  chg ${pct((cl / o - 1) * 100)}`),
+      el("div", {class: "k"}, when(ts) + (ds.bucket > 1 ? " \u00b7 " + candleSize(ds) + " candle" : "")));
+    tip.style.display = "block";
+    const r = s.getBoundingClientRect(), px = x(cur) * r.width / W;
+    tip.style.left = (px + 16 + 200 > r.width ? px - 16 - 190 : px + 16) + "px";
+    tip.style.top = (m.t * r.width / W + 6) + "px";
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+  hit.addEventListener("pointermove", e => { const r = s.getBoundingClientRect(); show(Math.floor(((e.clientX - r.left) * W / r.width - m.l) / step)); });
+  hit.addEventListener("pointerleave", hide);
+  box.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { show((cur < 0 ? c.length : cur) + (e.key === "ArrowRight" ? 1 : -1)); e.preventDefault(); }
+    if (e.key === "Escape") hide();
+  };
+  box.onblur = hide;
+}
+
+function windows(ds) {
+  const t = $("windows"), head = el("tr");
+  ["Window", "Bars", "From", "To", "Open", "Close", "High", "Low", "Change"].forEach((h, i) => head.append(el("th", {class: i ? "num" : ""}, h)));
+  const rows = [["Train", ds.train, ds.meta.windows.train], ["Validation", ds.val, ds.meta.windows.val]].map(([name, c, w]) => {
+    const tr = el("tr"), o = c[0][1], cl = c[c.length - 1][4];
+    [name, w.bars, w.first.slice(5, 16), w.last.slice(5, 16), price(o), price(cl), price(Math.max(...c.map(d => d[2]))),
+     price(Math.min(...c.map(d => d[3]))), pct((cl / o - 1) * 100)].forEach((v, i) => tr.append(el("td", {class: i ? "num" : ""}, String(v))));
+    return tr;
+  });
+  const w = ds.meta.windows.test, lock = el("tr");
+  ["Test", w.bars, w.first.slice(5, 16), w.last.slice(5, 16), "locked", "locked", "locked", "locked", "locked"].forEach((v, i) => lock.append(el("td", {class: i ? "num" : "", style: i > 3 ? "color:var(--ink-2)" : ""}, String(v))));
+  t.replaceChildren(el("thead"), el("tbody"));
+  t.tHead.append(head); t.tBodies[0].append(...rows, lock);
+}
+
+function table(t, heads, rows) {
+  const head = el("tr");
+  heads.forEach(([h, num]) => head.append(el("th", {class: num ? "num" : ""}, h)));
+  t.replaceChildren(el("thead"), el("tbody"));
+  t.tHead.append(head);
+  rows.forEach(cells => {
+    const tr = el("tr");
+    cells.forEach((v, i) => { const td = el("td", {class: heads[i][1] ? "num" : ""}); v instanceof Node ? td.append(v) : td.textContent = v; tr.append(td); });
+    t.tBodies[0].append(tr);
+  });
+}
+
+function rounds(ds) {
+  if (!ds.rounds) { $("rounds").replaceChildren(); $("rounds-note").textContent = "run_loop.py has not run for this dataset."; return; }
+  const R = ds.rounds.rounds;
+  table($("rounds"), [["Round"], ["Proposer"], ["Ideas", 1], ["Passed", 1], ["Blocked", 1], ["Top reason"], ["Median distance", 1]],
+    R.map(r => [String(r.round), r.proposer, String(r.results.length), String(r.passed), String(r.blocked), CHECK[r.top_reason] || "\u2013", r.median_distance.toFixed(2)]));
+  const key = x => x.family + JSON.stringify(x.params), first = new Set(R[0].results.map(key));
+  const repeats = R.slice(1).map(r => r.results.filter(x => first.has(key(x))).length);
+  $("rounds-note").textContent = R.length > 1
+    ? `Rounds 2+ repeated ${repeats.reduce((a, b) => a + b, 0)} of round 1's parameter sets. Median distance to passing went ${R.map(r => r.median_distance.toFixed(2)).join(" \u2192 ")} (0 = passes): the proposer learns from memory, but nothing cleared the gate.`
+    : "";
+}
+
+function why(ds) {
+  const box = $("why"), res = allResults(ds);
+  box.replaceChildren();
+  const g = ds.rounds ? ds.rounds.gate : null;
+  $("gate-rules").textContent = g ? `Gate: train and validation return > ${g.min_val_return_pct}%, gap \u2264 ${g.max_gap_pp}pp, validation drawdown \u2264 ${g.max_val_drawdown_pct}%, validation trades \u2265 ${g.min_val_trades}. Fees ${ds.rounds.fee_bps} bps per side.` : "";
+  if (!res.length) return;
+  const counts = Object.keys(CHECK).map(k => [k, res.filter(x => x.fails.some(f => f[0] === k)).length]).sort((a, b) => b[1] - a[1]);
+  const W = 560, rowH = 30, lw = 210, H = counts.length * rowH, max = Math.max(...counts.map(c => c[1]), 1), bw = W - lw - 60;
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Failed checks by count"});
+  s.style.width = "100%"; s.style.height = "auto";
+  counts.forEach(([k, n], i) => {
+    const yy = i * rowH + 6, len = Math.max(n / max * bw, n ? 3 : 0), r = Math.min(4, len / 2), x0 = lw;
+    s.append(sv("text", {x: lw - 10, y: yy + 13, "text-anchor": "end", fill: "var(--ink)", "font-size": 12}, CHECK[k]));
+    if (n) {
+      const p = sv("path", {fill: "var(--s1)", d: `M${x0},${yy} h${len - r} a${r},${r} 0 0 1 ${r},${r} v${18 - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${len - r} z`});
+      p.append(sv("title", {}, `${CHECK[k]}: ${n} of ${res.length} candidates`));
+      s.append(p);
+    }
+    s.append(sv("text", {x: x0 + len + 6, y: yy + 13, fill: "var(--ink-2)", "font-size": 12, style: "font-variant-numeric:tabular-nums"}, `${n} of ${res.length}`));
+  });
+  box.append(s);
+}
+
+function luck(ds) {
+  const box = $("luck");
+  box.replaceChildren();
+  const c = ds.rounds && ds.rounds.ceiling;
+  if (!c || !c.null) { $("luck-sub").textContent = "Not run for this dataset."; $("luck-note").textContent = ""; return; }
+  const n = c.null, mx = Math.max(...n.passes, c.passed, 1);
+  $("luck-sub").textContent = `The same full search (${c.searched.toLocaleString()} parameter sets) on ${n.seeds} random walks with this data's bar count and volatility (${(n.per_bar_vol * 100).toFixed(3)}% per bar). Pure noise passes the gate this often.`;
+  const W = 1180, H = 120, l = 30, r = 40, xs = v => l + v / mx * (W - l - r);
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Gate passes on random walks versus real data"});
+  s.style.width = "100%"; s.style.height = "auto";
+  s.append(sv("line", {x1: l, x2: W - r, y1: 80, y2: 80, stroke: "var(--axis)"}));
+  niceTicks(0, mx, 6).forEach(v => {
+    s.append(sv("line", {x1: xs(v), x2: xs(v), y1: 80, y2: 84, stroke: "var(--axis)"}));
+    s.append(sv("text", {x: xs(v), y: 98, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": 11}, String(v)));
+  });
+  s.append(sv("text", {x: W - r, y: 114, "text-anchor": "end", fill: "var(--ink-2)", "font-size": 11}, "gate passes in the full search"));
+  const seen = {};
+  n.passes.forEach((v, i) => {
+    const k = seen[v] = (seen[v] || 0) + 1;
+    const dotEl = sv("circle", {cx: xs(v), cy: 80 - 12 * k, r: 5, fill: "var(--ink-2)", stroke: "var(--surface)", "stroke-width": 2});
+    dotEl.append(sv("title", {}, `random walk ${i + 1}: ${v} passes`));
+    s.append(dotEl);
+  });
+  const rx = xs(c.passed);
+  s.append(sv("line", {x1: rx, x2: rx, y1: 20, y2: 80, stroke: "var(--s1)", "stroke-width": 2}));
+  s.append(sv("text", {x: rx + (rx > W / 2 ? -6 : 6), y: 18, "text-anchor": rx > W / 2 ? "end" : "start", fill: "var(--ink)", "font-size": 12, "font-weight": 600}, `real ${ds.meta.symbol}: ${c.passed}`));
+  s.append(sv("text", {x: xs(n.mean), y: 34, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": 11}, `noise mean ${n.mean.toFixed(1)}`));
+  box.append(s);
+  const lo = Math.min(...n.passes), hi = Math.max(...n.passes);
+  const noise = `Noise: mean ${n.mean.toFixed(1)}, range ${lo}\u2013${hi}.`;
+  $("luck-note").textContent = c.passed === 0
+    ? `Real data: 0 passes. ${noise} Nothing passed on real data while pure noise often did: no edge found here.`
+    : c.passed <= n.mean ? `Real data: ${c.passed} ${c.passed === 1 ? "pass" : "passes"}. ${noise} Real data did no better than noise, so ${c.passed === 1 ? "its pass" : "its passes"} can't be told apart from luck.`
+    : c.passed <= hi ? `Real data: ${c.passed} passes, inside the ${lo}\u2013${hi} range that noise produces. Not evidence of an edge.`
+    : `Real data: ${c.passed} passes, above every random walk (${lo}\u2013${hi}). Worth a look on the locked test window, still not proof.`;
+}
+
+function candidates(ds) {
+  const res = allResults(ds).sort((a, b) => a.distance - b.distance);
+  table($("cands"), [["Round"], ["Candidate"], ["Train", 1], ["Validation", 1], ["Val DD", 1], ["Trades", 1], ["Verdict"], ["Why"]],
+    res.map(x => {
+      const chip = el("span", {class: "chip " + (x.verdict === "PASS" ? "pass" : "block")}, x.verdict === "PASS" ? "\u2713 PASS" : "\u2715 BLOCK");
+      return [String(x.round), x.name, pct(x.train_ret), pct(x.val_ret), x.val_dd.toFixed(2) + "%", String(x.val_trades), chip,
+        el("span", {class: "why"}, x.fails.map(f => f[1]).join("; ") || "passed every check")];
+    }));
+}
+
+function feed(ds) {
+  const list = $("mem");
+  $("mem-sub").textContent = `${ds.lessons_total} lessons in lessons.jsonl, newest ${ds.lessons.length} shown first. Read at the start of every round; a blocked parameter set is never proposed again.`;
+  list.replaceChildren(...ds.lessons.slice().reverse().map(l => {
+    const li = el("li");
+    li.append(el("div", {}, `r${l.round} \u00b7 ${l.candidate} \u2014 ${l.reason}`),
+      el("div", {class: "why"}, `train ${pct(l.train_ret)}, validation ${pct(l.val_ret)}, drawdown ${l.val_dd.toFixed(2)}%, ${plural(l.val_trades, "trade")}`));
+    return li;
+  }));
+}
+
+function paperPanel(ds) {
+  const box = $("paper"), p = ds.paper;
+  box.replaceChildren();
+  if (!p) { box.append(el("p", {class: "sub"}, "paper.py has not run for this dataset.")); return; }
+  const row = el("p");
+  row.append(el("span", {class: "chip " + (p.status === "ran" ? "pass" : "idle")}, p.status === "ran" ? "\u25B6 RAN" : "\u25A0 IDLE"), document.createTextNode("  " + (p.reason || `${p.runs.length} strategies on ${p.forward.bars} new bars`)));
+  const cfg = p.config;
+  box.append(row, el("p", {class: "why"}, `Stop ${cfg.stop_pct}% below entry \u00b7 daily loss cap ${cfg.daily_loss_cap_pct}% \u00b7 fees ${cfg.fee_bps} bps per side \u00b7 limit orders at the last close, good for one bar \u00b7 paper capital ${cfg.capital.toLocaleString()}`),
+    el("p", {class: "why"}, "Kill switch: " + (p.killswitch.engaged ? "ENGAGED (" + p.killswitch.reason + ")" : "not engaged") + ". It is checked before every order; engaged, it flattens the book and blocks new orders."));
+  if (p.runs && p.runs.length) {
+    const t = el("table");
+    table(t, [["Strategy"], ["Return", 1], ["Max DD", 1], ["Trades", 1]], p.runs.map(r => [r.strategy, pct(r.return_pct), r.max_dd_pct.toFixed(2) + "%", String(r.trades.length)]));
+    box.append(t);
+  }
+}
+
+function footer(ds) {
+  const m = ds.meta, fee = ds.rounds ? ds.rounds.fee_bps : 2;
+  $("foot").textContent = `Data: ${m.source}, ${m.symbol} ${m.interval}, days ${m.days[0]} to ${m.days[m.days.length - 1]}, fetched ${m.fetched_at}, every file sha256-checked. `
+    + `Signals use bars up to each close and fill at the next open, ${fee} bps per side. Test window ${m.windows.test.first} \u2192 ${m.windows.test.last}: locked. Every number here comes from the scripts in this folder.`;
+}
+
+header();
+select(DATA.datasets.length - 1);
+</script>
+</body>
+</html>

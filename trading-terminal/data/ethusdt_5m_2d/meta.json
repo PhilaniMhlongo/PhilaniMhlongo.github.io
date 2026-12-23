@@ -1,0 +1,42 @@
+{
+  "source": "Binance public data archive (spot daily klines)",
+  "symbol": "ETHUSDT",
+  "interval": "5m",
+  "step_seconds": 300,
+  "days": [
+    "2026-12-21",
+    "2026-12-22"
+  ],
+  "fetched_at": "2026-12-23T10:27:55+00:00",
+  "bars": 576,
+  "duplicates_dropped": 0,
+  "gaps": [],
+  "first": "2026-12-21 00:00 UTC",
+  "last": "2026-12-22 23:55 UTC",
+  "windows": {
+    "train": {
+      "bars": 345,
+      "first": "2026-12-21 00:00 UTC",
+      "last": "2026-12-22 04:40 UTC",
+      "first_ts": 1797811200,
+      "last_ts": 1797914400,
+      "locked": false
+    },
+    "val": {
+      "bars": 115,
+      "first": "2026-12-22 04:45 UTC",
+      "last": "2026-12-22 14:15 UTC",
+      "first_ts": 1797914700,
+      "last_ts": 1797948900,
+      "locked": false
+    },
+    "test": {
+      "bars": 116,
+      "first": "2026-12-22 14:20 UTC",
+      "last": "2026-12-22 23:55 UTC",
+      "first_ts": 1797949200,
+      "last_ts": 1797983700,
+      "locked": true
+    }
+  }
+}

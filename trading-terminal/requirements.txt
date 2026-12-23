@@ -1,0 +1,7 @@
+numpy>=2.0
+pandas>=2.2
+pytest>=8
+
+# Optional: only optimize.py needs these. It calls a paid model and refuses to without --yes.
+# dspy>=3.5
+# anthropic>=2.25
